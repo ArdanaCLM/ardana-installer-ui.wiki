@@ -14,7 +14,7 @@ $ grep log_file /etc/ardana/ardana-installer-server/installer-server.conf
   log_file = /var/log/ardana_installer/installer-server.log
 ```
 
-If no such entry were to be found in the config file, then the log messages would be written to stdout and viewable with `journalctl -u installer-server` as root.
+As a fallback, any entry that is not logged into the logfile will be written to stdout and is viewable with `journalctl -u installer-server` as root.
 
 ### Ardana-service
 Normally the ardana-service is configured to write its logs into `/var/log/ardana-service/ardana-service.log`. 
@@ -27,7 +27,9 @@ $ grep log_file /etc/ardana/ardana-service.conf
   log_file = /var/log/ardana-service/ardana-service.log
 ```
 
-If no such entry were to be found in the config file, then the log messages would be written to stdout and viewable with `journalctl -u ardana-service` as root.
+As a fallback, any entry that is not logged into the logfile will be written to stdout and is viewable with `journalctl -u ardana-service` as root.
+
+### Playbook logs
 
 ## Common error messages and resolutions
 
