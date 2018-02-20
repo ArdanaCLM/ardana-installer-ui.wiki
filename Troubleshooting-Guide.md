@@ -11,4 +11,4 @@ This page will serve as a starting point for a troubleshooting guide for the Clo
 ## Resetting the install UI
 In the worst-case scenario, the entire install UI process can be reset by doing....
 
-# Manual workaround for importing a configuration from an existing cloud deployment
+## Manual workaround for importing a configuration from an existing cloud deployment
