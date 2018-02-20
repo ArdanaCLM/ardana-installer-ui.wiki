@@ -1,6 +1,33 @@
 This page will serve as a starting point for a troubleshooting guide for the Cloud 8 Installer UI.  After the information has become more complete it can be published into a more persistent location if desired.
 
 ## Location of log files
+### installer-ui 
+The installer-ui is written in JavaScript and is executed in the browser, so any log messages that it generates can be displayed in the browser's JavaScript console.
+### Installer-ui-server
+Normally the installer-ui-service is configured to write its logs into `/var/log/ardana_installer/installer-server.log`. 
+
+This location is actually obtained at run-time by reading `log_file` entry in the `[DEFAULT]` section of the config file, and the config filename is passed a command-line argument when the program is launched, which can be seen by executing the command `systemctl show --property=ExecStart installer-server` as root.  For example, 
+```bash
+$ sudo systemctl show --property=ExecStart installer-server 
+  ExecStart={ path=/usr/bin/ardana-installer-server ; argv[]=/usr/bin/ardana-installer-server --config-file /etc/ardana/ardana-installer-server/installer-server.conf ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+$ grep log_file /etc/ardana/ardana-installer-server/installer-server.conf
+  log_file = /var/log/ardana_installer/installer-server.log
+```
+
+If no such entry were to be found in the config file, then the log messages would be written to stdout and viewable with `journalctl -u installer-server` as root.
+
+### Ardana-service
+Normally the ardana-service is configured to write its logs into `/var/log/ardana-service/ardana-service.log`. 
+
+This location is actually obtained at run-time by reading `log_file` entry in the `[DEFAULT]` section of the config file, and the config filename is passed a command-line argument when the program is launched, which can be seen by executing the command `systemctl show --property=ExecStart ardana-service` as root.  For example, 
+```bash
+$ sudo systemctl show --property=ExecStart ardana-service
+  ExecStart={ path=/usr/bin/ardana-service ; argv[]=/usr/bin/ardana-service --config-file /etc/ardana/ardana-service.conf ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+$ grep log_file /etc/ardana/ardana-service.conf
+  log_file = /var/log/ardana-service/ardana-service.log
+```
+
+If no such entry were to be found in the config file, then the log messages would be written to stdout and viewable with `journalctl -u ardana-service` as root.
 
 ## Common error messages and resolutions
 
