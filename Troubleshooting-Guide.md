@@ -32,6 +32,11 @@ As a fallback, any entry that is not logged into the logfile will be written to 
 ### Playbook logs
 
 ## Common error messages and resolutions
+```Get Templates Failure
+Failed to get templates. Won't be able to show details of each model.
+
+Error: INTERNAL SERVER ERROR```
+This error typically indicates that the UI is unable to communicate with the ardana-service on the deployer. Check that the ardana-service is running.
 
 ## Starting, stopping, and restarting installUI services
 
