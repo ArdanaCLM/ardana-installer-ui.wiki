@@ -14,7 +14,7 @@ $ grep log_file /etc/ardana/ardana-installer-server/installer-server.conf
   log_file = /var/log/ardana_installer/installer-server.log
 ```
 
-As a fallback, any entry that is not logged into the logfile will be written to stdout and is viewable with `journalctl -u installer-server` as root.
+As a fallback, any output that is not logged into the logfile will be written to stdout or stderr, which is viewable with `journalctl` as root, e.g. `journalctl -b 0 -u installer-server` as root.  This would include things like exception stack traces, which do not use the logging mechanism.
 
 ### Ardana-service
 Normally the ardana-service is configured to write its logs into `/var/log/ardana-service/ardana-service.log`. 
@@ -26,8 +26,7 @@ $ sudo systemctl show --property=ExecStart ardana-service
 $ grep log_file /etc/ardana/ardana-service.conf
   log_file = /var/log/ardana-service/ardana-service.log
 ```
-
-As a fallback, any entry that is not logged into the logfile will be written to stdout and is viewable with `journalctl -u ardana-service` as root.
+As a fallback, any output that is not logged into the logfile will be written to stdout or stderr, which is viewable with `journalctl` as root, e.g. `journalctl -b 0 -u ardana-server` as root.  This would include things like exception stack traces, which do not use the logging mechanism.
 
 ### Playbook logs
 
@@ -50,13 +49,13 @@ In the worst-case scenario, the entire install UI process can be reset by doing.
 
 The following manual workaround has been proposed but not fully tested.
 
-On Source system as the `stack` user:
+On Source system as the `ardana` user:
 
 ```bash
 tar -C ~/openstack/my_cloud -czhf export.tgz definition config
 ```
 
-Copy that file to the target system, and run the following there as the `stack` user:
+Copy that file to the target system, and run the following there as the `ardana` user:
 
 ```bash
 mkdir temp
