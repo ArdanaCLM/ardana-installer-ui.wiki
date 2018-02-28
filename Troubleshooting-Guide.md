@@ -36,7 +36,10 @@ Failed to get templates. Won't be able to show details of each model.
 
 Error: INTERNAL SERVER ERROR
 ```
-This error typically indicates that the UI is unable to communicate with the ardana-service on the deployer. Check that the ardana-service is running.
+This error typically indicates that the UI is unable to communicate with the ardana-service on the deployer via the installer service. Check that the ardana-service and the installer-service are both running:
+```
+systemctl status ardana-service installer-service
+```
 
 ## Starting, stopping, and restarting installUI services
 
