@@ -67,7 +67,8 @@ Several files are created and updated by the installer UI as it runs.  Here are 
   ardana service.
 
 ## Resetting the install UI
-In the worst-case scenario, the entire install UI process can be reset by doing....
+
+Normally there should be no need to reset the UI, but if there is a need, the easiest way is to append `?reset=true` to the installer UI URL.  This will trigger the installer service to clear out the progress file and the discovery file, but the input model remains untouched.  The result is that the user will be shown the first page in the installer, but any changes to the model or the openstack service config files will remain intact.
 
 ## Manual workaround for importing a configuration from an existing cloud deployment
 
