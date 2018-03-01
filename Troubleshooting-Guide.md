@@ -1,31 +1,30 @@
 This page will serve as a starting point for a troubleshooting guide for the Cloud 8 Installer UI.  After the information has become more complete it can be published into a more persistent location if desired.
 
-## Location of log files
-### installer-ui 
-The installer-ui is written in JavaScript and is executed in the browser, so any log messages that it generates can be displayed in the browser's JavaScript console.
-### Installer-ui-server
-Normally the installer-ui-service is configured to write its logs into `/var/log/ardana_installer/installer-server.log`. 
+## Configuration files
+The `installer service` and `ardana-service` are configured by files that are specified on the command line to these services as they
+are run.  The `installer service` normally will started with an config file argument of `/etc/ardana/ardana-installer-server/installer-server.conf`, while the `ardana service` normally uses `/etc/ardana/ardana-service.conf`.  The command lines for starting these programs can be verified by using displaying their systemctl service startup scripts:
 
-This location is actually obtained at run-time by reading `log_file` entry in the `[DEFAULT]` section of the config file, and the config filename is passed a command-line argument when the program is launched, which can be seen by executing the command `systemctl show --property=ExecStart installer-server` as root.  For example, 
 ```bash
-$ sudo systemctl show --property=ExecStart installer-server 
+$ sudo systemctl show --property=ExecStart installer-server    # or ardana-service
   ExecStart={ path=/usr/bin/ardana-installer-server ; argv[]=/usr/bin/ardana-installer-server --config-file /etc/ardana/ardana-installer-server/installer-server.conf ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
-$ grep log_file /etc/ardana/ardana-installer-server/installer-server.conf
-  log_file = /var/log/ardana_installer/installer-server.log
 ```
+These services use OpenStack [oslo.config] to process these config files, so the files use that [format], which is basically the usual INI format, with section headers in brackes (e.g. `[DEFAULT]`) and `KEY=VALUE` pairs.  References to config variables in this guide will be in the format `SECTION.KEY`, e.g. `DEFAULT.log_file`.
+
+[oslo.config]: https://docs.openstack.org/oslo.config
+[format]: https://docs.openstack.org/oslo.config/latest/configuration/format.html
+
+## Location of log files
+### installer ui 
+The installer-ui is written in JavaScript and is executed in the browser, so any log messages that it generates can be displayed in the browser's JavaScript console.
+
+### Installer service
+Normally the installer-ui-service is configured to write its logs into `/var/log/ardana_installer/installer-server.log`.  This location is controlled by the `DEFAULT.log_file` config setting.
 
 As a fallback, any output that is not logged into the logfile will be written to stdout or stderr, which is viewable with `journalctl` as root, e.g. `journalctl -b 0 -u installer-server` as root.  This would include things like exception stack traces, which do not use the logging mechanism.
 
-### Ardana-service
-Normally the ardana-service is configured to write its logs into `/var/log/ardana-service/ardana-service.log`. 
+### Ardana service
+Normally the ardana service is configured to write its logs into `/var/log/ardana-service/ardana-service.log`.  This location is controlled by the `DEFAULT.log_file` config setting.
 
-This location is actually obtained at run-time by reading `log_file` entry in the `[DEFAULT]` section of the config file, and the config filename is passed a command-line argument when the program is launched, which can be seen by executing the command `systemctl show --property=ExecStart ardana-service` as root.  For example, 
-```bash
-$ sudo systemctl show --property=ExecStart ardana-service
-  ExecStart={ path=/usr/bin/ardana-service ; argv[]=/usr/bin/ardana-service --config-file /etc/ardana/ardana-service.conf ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
-$ grep log_file /etc/ardana/ardana-service.conf
-  log_file = /var/log/ardana-service/ardana-service.log
-```
 As a fallback, any output that is not logged into the logfile will be written to stdout or stderr, which is viewable with `journalctl` as root, e.g. `journalctl -b 0 -u ardana-server` as root.  This would include things like exception stack traces, which do not use the logging mechanism.
 
 ### Playbook logs
@@ -36,7 +35,7 @@ Failed to get templates. Won't be able to show details of each model.
 
 Error: INTERNAL SERVER ERROR
 ```
-This error typically indicates that the UI is unable to communicate with the ardana-service on the deployer via the installer service. Check that the ardana-service and the installer-service are both running:
+This error typically indicates that the UI is unable to communicate with the ardana service on the deployer via the installer service. Check that the ardana service and the installer-service are both running:
 ```
 systemctl status ardana-service installer-service
 ```
@@ -44,6 +43,12 @@ systemctl status ardana-service installer-service
 ## Starting, stopping, and restarting installUI services
 
 ## High level architecture
+
+### Files
+
+Several files are created and updated by the installer UI as it runs.
+* progress file
+* credentials file
 
 ## Resetting the install UI
 In the worst-case scenario, the entire install UI process can be reset by doing....
