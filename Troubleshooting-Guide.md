@@ -46,9 +46,25 @@ systemctl status ardana-service installer-service
 
 ### Files
 
-Several files are created and updated by the installer UI as it runs.
+Several files are created and updated by the installer UI as it runs.  Here are some of the important ones.
 * progress file
-* credentials file
+
+  This json-formatted file primarily tracks the progress of the user through the user interface, but it also stores a  
+  small number of other preferences and status values.  It normally resides in `/var/cache/ardana_installer/progress.json`, and its  
+  location is controlled by the `general.progress_file` configuration setting for the installer service.
+
+* discovery file
+
+  This json-formatted file primarily captures the servers that were obtained via auto discovery.  It normally resides in  
+  `/var/cache/ardana_installer/db.json`, and its location is controlled by the `general.db_file` configuration setting for the  
+  installer service.
+
+* input model
+
+  The input model is a collection of mostly YAML files that controls what the deployed cloud will look like.  Most of the installer  
+  UI is devoted to manipulation of various values within the input model.  The customer's input model normally resides in  
+  `~ardana/openstack/my_cloud/definition`, and its location is controlled by the `paths.model_dir` configuration setting for that  
+  ardana service.
 
 ## Resetting the install UI
 In the worst-case scenario, the entire install UI process can be reset by doing....
