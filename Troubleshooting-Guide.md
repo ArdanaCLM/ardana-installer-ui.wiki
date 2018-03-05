@@ -1,8 +1,7 @@
 This page will serve as a starting point for a troubleshooting guide for the Cloud 8 Installer UI.  After the information has become more complete it can be published into a more persistent location if desired.
 
 ## Configuration files
-The `installer service` and `ardana-service` are configured by files that are specified on the command line to these services as they
-are run.  The `installer service` normally will started with an config file argument of `/etc/ardana/ardana-installer-server/installer-server.conf`, while the `ardana service` normally uses `/etc/ardana/ardana-service.conf`.  The command lines for starting these programs can be verified by using displaying their systemctl service startup scripts:
+The installer service and ardana-service are configured by files that are specified on the command line to these services as they are run.  The installer service normally will started with an config file argument of `/etc/ardana/ardana-installer-server/installer-server.conf`, while the `ardana service` normally uses `/etc/ardana/ardana-service.conf`.  The command lines for starting these programs can be verified by using displaying their systemctl service startup scripts:
 
 ```bash
 sudo systemctl show --property=ExecStart installer-server    # or ardana-service
@@ -46,7 +45,6 @@ systemctl status ardana-service installer-service
 
 Note that this diagram was created using [Dia], and the source for this diagram is contained within this wiki (you have to clone [this wiki] locally in order to be able to edit it)
 
-
 The components in this diagram are:
 * Installer User Interface
 
@@ -61,11 +59,12 @@ The components in this diagram are:
   This service is written in Python and runs under [Flask].  The source code is in [gerrit] and also mirrored to https://github.com/ArdanaCLM/ardana-service.
 
 * Installer Server
-  Beyond serving up the installer UI JavaScript, the purposes of this service is to service as a mediator between the UI and the Ardana
-  Service and to provide additional services to the installer, such as interfacing with HPE OneView and SUSE Manager for automatic
-  discovery.
+
+  Beyond serving up the installer UI JavaScript, the purposes of this service is to service as a mediator between the UI and the Ardana Service and to provide additional services to the installer, such as interfacing with [HPE OneView] and [SUSE Manager] for automatic discovery.
 
   This small service is written in Python and runs under [Flask].  The source code is in https://github.com/ArdanaCLM/ardana-installer-server.
+
+
 
 [this wiki]: https://github.com/ArdanaCLM/ardana-installer-ui.wiki.git
 [Dia]: https://wiki.gnome.org/Apps/Dia
@@ -75,6 +74,8 @@ The components in this diagram are:
 [REST]: https://en.wikipedia.org/wiki/Representational_state_transfer
 [SocketIO]: https://socket.io
 [gerrit]: https://gerrit.suse.provo.cloud/gitweb?p=ardana%2Fardana-service.git;a=summary
+[SUSE Manager]: https://www.suse.com/products/suse-manager
+[HPE OneView]: https://www.hpe.com/us/en/integrated-systems/software.html
 
 ### Files
 
@@ -105,7 +106,9 @@ sudo systemctl restart installer-server    # or ardana-service
 
 ## Manual workaround for importing a configuration from an existing cloud deployment
 
-The following manual workaround has been proposed but not fully tested.
+**IMPORTANT**
+
+> Since this procedure blindly overwrites the configuration of one deployment on top of another, make sure that the source and target are from the same version of SUSE OpenStack Cloud.  If you import files from a different version, it is likely the you will have problems deploying your cloud.
 
 On Source system as the `ardana` user:
 
