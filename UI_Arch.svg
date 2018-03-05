@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.0//EN" "http://www.w3.org/TR/2001/PR-SVG-20010719/DTD/svg10.dtd">
+<svg width="36cm" height="33cm" viewBox="63 25 704 651" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g>
+    <rect style="fill: #ffffff" x="317.5" y="27" width="168" height="90"/>
+    <rect style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x="317.5" y="27" width="168" height="90"/>
+    <text font-size="13.5467" style="fill: #000000;text-anchor:middle;font-family:sans-serif;font-style:normal;font-weight:normal" x="401.5" y="69.2667">
+      <tspan x="401.5" y="69.2667">Installer User Interface</tspan>
+      <tspan x="401.5" y="86.2">(ReactJS)</tspan>
+    </text>
+  </g>
+  <g>
+    <rect style="fill: #ffffff" x="317" y="228.8" width="169" height="84.2"/>
+    <rect style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x="317" y="228.8" width="169" height="84.2"/>
+    <text font-size="13.5467" style="fill: #000000;text-anchor:middle;font-family:sans-serif;font-style:normal;font-weight:normal" x="401.5" y="268.167">
+      <tspan x="401.5" y="268.167">Installer Service</tspan>
+      <tspan x="401.5" y="285.1">(Python/Flask)</tspan>
+    </text>
+  </g>
+  <g>
+    <rect style="fill: #ffffff" x="317" y="406.25" width="169" height="84.2"/>
+    <rect style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x="317" y="406.25" width="169" height="84.2"/>
+    <text font-size="13.5467" style="fill: #000000;text-anchor:middle;font-family:sans-serif;font-style:normal;font-weight:normal" x="401.5" y="445.617">
+      <tspan x="401.5" y="445.617">Ardana Service</tspan>
+      <tspan x="401.5" y="462.55">(Python/Flask)</tspan>
+    </text>
+  </g>
+  <g>
+    <rect style="fill: #ffffff" x="502.25" y="594" width="122.75" height="79"/>
+    <rect style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x="502.25" y="594" width="122.75" height="79"/>
+    <line style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x1="514.525" y1="594" x2="514.525" y2="673"/>
+    <line style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x1="612.725" y1="594" x2="612.725" y2="673"/>
+    <text font-size="12.7998" style="fill: #000000;text-anchor:middle;font-family:sans-serif;font-style:normal;font-weight:normal" x="563.625" y="631.5">
+      <tspan x="563.625" y="631.5">Configuration</tspan>
+      <tspan x="563.625" y="647.5">Processor</tspan>
+    </text>
+  </g>
+  <g>
+    <g>
+      <polygon style="fill: #ffffff" points="371,581 418.475,581 434.3,596.825 434.3,660.125 371,660.125 "/>
+      <polygon style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="371,581 418.475,581 434.3,596.825 434.3,660.125 371,660.125 "/>
+      <polyline style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="418.475,581 418.475,596.825 434.3,596.825 434.3,596.825 "/>
+    </g>
+    <g>
+      <polygon style="fill: #ffffff" points="381,588.45 428.475,588.45 444.3,604.275 444.3,667.575 381,667.575 "/>
+      <polygon style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="381,588.45 428.475,588.45 444.3,604.275 444.3,667.575 381,667.575 "/>
+      <polyline style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="428.475,588.45 428.475,604.275 444.3,604.275 444.3,604.275 "/>
+    </g>
+    <g>
+      <polygon style="fill: #ffffff" points="391,594.9 438.475,594.9 454.3,610.725 454.3,674.025 391,674.025 "/>
+      <polygon style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="391,594.9 438.475,594.9 454.3,610.725 454.3,674.025 391,674.025 "/>
+      <polyline style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="438.475,594.9 438.475,610.725 454.3,610.725 454.3,610.725 "/>
+    </g>
+    <text font-size="12.7998" style="fill: #000000;text-anchor:start;font-family:sans-serif;font-style:normal;font-weight:normal" x="405.65" y="628.462">
+      <tspan x="405.65" y="628.462">Input</tspan>
+      <tspan x="405.65" y="644.462">Model</tspan>
+    </text>
+  </g>
+  <g>
+    <rect style="fill: #ffffff" x="65.1875" y="220.45" width="114.812" height="49.55"/>
+    <rect style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x="65.1875" y="220.45" width="114.812" height="49.55"/>
+    <line style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x1="76.6688" y1="220.45" x2="76.6688" y2="270"/>
+    <line style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x1="168.519" y1="220.45" x2="168.519" y2="270"/>
+    <text font-size="13.5465" style="fill: #000000;text-anchor:middle;font-family:sans-serif;font-style:normal;font-weight:normal" x="122.594" y="251.575">
+      <tspan x="122.594" y="251.575">OneView</tspan>
+    </text>
+  </g>
+  <g>
+    <rect style="fill: #ffffff" x="64.9687" y="286.9" width="119.25" height="51.1"/>
+    <rect style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x="64.9687" y="286.9" width="119.25" height="51.1"/>
+    <line style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x1="76.8937" y1="286.9" x2="76.8937" y2="338"/>
+    <line style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x1="172.294" y1="286.9" x2="172.294" y2="338"/>
+    <text font-size="13.5465" style="fill: #000000;text-anchor:middle;font-family:sans-serif;font-style:normal;font-weight:normal" x="124.594" y="310.333">
+      <tspan x="124.594" y="310.333">SUSE</tspan>
+      <tspan x="124.594" y="327.267">Manager</tspan>
+    </text>
+  </g>
+  <g>
+    <line style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x1="401.5" y1="117.998" x2="401.5" y2="218.061"/>
+    <polygon style="fill: #000000" points="401.5,225.561 396.5,215.561 401.5,218.061 406.5,215.561 "/>
+    <polygon style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="401.5,225.561 396.5,215.561 401.5,218.061 406.5,215.561 "/>
+  </g>
+  <g>
+    <rect style="fill: #ffffff" x="380.725" y="158.698" width="41.55" height="34.7833"/>
+    <text font-size="13.5465" style="fill: #000000;text-anchor:middle;font-family:sans-serif;font-style:normal;font-weight:normal" x="401.5" y="172.898">
+      <tspan x="401.5" y="172.898">http</tspan>
+      <tspan x="401.5" y="189.831">(REST)</tspan>
+    </text>
+  </g>
+  <g>
+    <line style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x1="401.5" y1="313.984" x2="401.5" y2="395.529"/>
+    <polygon style="fill: #000000" points="401.5,403.029 396.5,393.029 401.5,395.529 406.5,393.029 "/>
+    <polygon style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="401.5,403.029 396.5,393.029 401.5,395.529 406.5,393.029 "/>
+  </g>
+  <g>
+    <rect style="fill: #ffffff" x="380.725" y="345.425" width="41.55" height="34.7833"/>
+    <text font-size="13.5465" style="fill: #000000;text-anchor:middle;font-family:sans-serif;font-style:normal;font-weight:normal" x="401.5" y="359.625">
+      <tspan x="401.5" y="359.625">http</tspan>
+      <tspan x="401.5" y="376.558">(REST)</tspan>
+    </text>
+  </g>
+  <g>
+    <line style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x1="401.853" y1="501.192" x2="402.314" y2="570.275"/>
+    <polygon style="fill: #000000" points="401.803,493.692 406.869,503.658 401.853,501.192 396.87,503.725 "/>
+    <polygon style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="401.803,493.692 406.869,503.658 401.853,501.192 396.87,503.725 "/>
+    <polygon style="fill: #000000" points="402.364,577.775 397.298,567.809 402.314,570.275 407.297,567.742 "/>
+    <polygon style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="402.364,577.775 397.298,567.809 402.314,570.275 407.297,567.742 "/>
+  </g>
+  <g>
+    <rect style="fill: #ffffff" x="262" y="523.8" width="0" height="17.85"/>
+    <text font-size="13.5465" style="fill: #000000;text-anchor:middle;font-family:sans-serif;font-style:normal;font-weight:normal" x="262" y="538">
+      <tspan x="262" y="538"></tspan>
+    </text>
+  </g>
+  <g>
+    <line style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x1="164.302" y1="601.395" x2="326.581" y2="496.689"/>
+    <polygon style="fill: #000000" points="332.883,492.623 327.191,502.246 326.581,496.689 321.77,493.843 "/>
+    <polygon style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="332.883,492.623 327.191,502.246 326.581,496.689 321.77,493.843 "/>
+  </g>
+  <g>
+    <g>
+      <polygon style="fill: #ffffff" points="100,582.9 147.475,582.9 163.3,598.725 163.3,662.025 100,662.025 "/>
+      <polygon style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="100,582.9 147.475,582.9 163.3,598.725 163.3,662.025 100,662.025 "/>
+      <polyline style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="147.475,582.9 147.475,598.725 163.3,598.725 163.3,598.725 "/>
+    </g>
+    <g>
+      <polygon style="fill: #ffffff" points="110,590.35 157.475,590.35 173.3,606.175 173.3,669.475 110,669.475 "/>
+      <polygon style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="110,590.35 157.475,590.35 173.3,606.175 173.3,669.475 110,669.475 "/>
+      <polyline style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="157.475,590.35 157.475,606.175 173.3,606.175 173.3,606.175 "/>
+    </g>
+    <g>
+      <polygon style="fill: #ffffff" points="120,596.8 167.475,596.8 183.3,612.625 183.3,675.925 120,675.925 "/>
+      <polygon style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="120,596.8 167.475,596.8 183.3,612.625 183.3,675.925 120,675.925 "/>
+      <polyline style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="167.475,596.8 167.475,612.625 183.3,612.625 183.3,612.625 "/>
+    </g>
+    <text font-size="12.7998" style="fill: #000000;text-anchor:start;font-family:sans-serif;font-style:normal;font-weight:normal" x="125.65" y="639.363">
+      <tspan x="125.65" y="639.363">Template</tspan>
+    </text>
+  </g>
+  <g>
+    <line style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x1="454.3" y1="634.463" x2="491.527" y2="634.135"/>
+    <polygon style="fill: #000000" points="499.026,634.069 489.071,639.157 491.527,634.135 488.983,629.157 "/>
+    <polygon style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="499.026,634.069 489.071,639.157 491.527,634.135 488.983,629.157 "/>
+  </g>
+  <g>
+    <line style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x1="439.231" y1="491.439" x2="524.279" y2="588.567"/>
+    <polygon style="fill: #000000" points="529.22,594.209 518.871,589.98 524.279,588.567 526.394,583.392 "/>
+    <polygon style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="529.22,594.209 518.871,589.98 524.279,588.567 526.394,583.392 "/>
+  </g>
+  <g>
+    <line style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x1="316.002" y1="263.029" x2="190.644" y2="251.489"/>
+    <polygon style="fill: #000000" points="183.176,250.802 193.592,246.74 190.644,251.489 192.675,256.698 "/>
+    <polygon style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="183.176,250.802 193.592,246.74 190.644,251.489 192.675,256.698 "/>
+  </g>
+  <g>
+    <line style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x1="316.015" y1="283.727" x2="194.829" y2="301.911"/>
+    <polygon style="fill: #000000" points="187.412,303.024 196.559,296.596 194.829,301.911 198.043,306.485 "/>
+    <polygon style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="187.412,303.024 196.559,296.596 194.829,301.911 198.043,306.485 "/>
+  </g>
+  <g>
+    <rect style="fill: #ffffff" x="208.65" y="301.8" width="58.7" height="34.7833"/>
+    <text font-size="13.5465" style="fill: #000000;text-anchor:middle;font-family:sans-serif;font-style:normal;font-weight:normal" x="238" y="316">
+      <tspan x="238" y="316">Auto</tspan>
+      <tspan x="238" y="332.933">Discovery</tspan>
+    </text>
+  </g>
+  <g>
+    <rect style="fill: #ffffff" x="656.1" y="420.35" width="109.9" height="56"/>
+    <rect style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x="656.1" y="420.35" width="109.9" height="56"/>
+    <line style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x1="667.09" y1="420.35" x2="667.09" y2="476.35"/>
+    <line style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x1="755.01" y1="420.35" x2="755.01" y2="476.35"/>
+    <text font-size="12.7998" style="fill: #000000;text-anchor:middle;font-family:sans-serif;font-style:normal;font-weight:normal" x="711.05" y="454.35">
+      <tspan x="711.05" y="454.35">Ansible</tspan>
+    </text>
+  </g>
+  <g>
+    <g>
+      <polygon style="fill: #ffffff" points="675.05,527.4 722.525,527.4 738.35,543.225 738.35,606.525 675.05,606.525 "/>
+      <polygon style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="675.05,527.4 722.525,527.4 738.35,543.225 738.35,606.525 675.05,606.525 "/>
+      <polyline style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="722.525,527.4 722.525,543.225 738.35,543.225 738.35,543.225 "/>
+    </g>
+    <g>
+      <polygon style="fill: #ffffff" points="685.05,534.85 732.525,534.85 748.35,550.675 748.35,613.975 685.05,613.975 "/>
+      <polygon style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="685.05,534.85 732.525,534.85 748.35,550.675 748.35,613.975 685.05,613.975 "/>
+      <polyline style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="732.525,534.85 732.525,550.675 748.35,550.675 748.35,550.675 "/>
+    </g>
+    <g>
+      <polygon style="fill: #ffffff" points="695.05,541.3 742.525,541.3 758.35,557.125 758.35,620.425 695.05,620.425 "/>
+      <polygon style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="695.05,541.3 742.525,541.3 758.35,557.125 758.35,620.425 695.05,620.425 "/>
+      <polyline style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="742.525,541.3 742.525,557.125 758.35,557.125 758.35,557.125 "/>
+    </g>
+    <text font-size="13.5465" style="fill: #000000;text-anchor:middle;font-family:sans-serif;font-style:normal;font-weight:normal" x="726.7" y="580.863">
+      <tspan x="726.7" y="580.863">Play</tspan>
+      <tspan x="726.7" y="597.796">Logs</tspan>
+    </text>
+  </g>
+  <g>
+    <line style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x1="709.987" y1="477.337" x2="708.544" y2="516.677"/>
+    <polygon style="fill: #000000" points="708.269,524.172 703.639,513.996 708.544,516.677 713.632,514.362 "/>
+    <polygon style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="708.269,524.172 703.639,513.996 708.544,516.677 713.632,514.362 "/>
+  </g>
+  <g>
+    <line style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x1="486.993" y1="448.35" x2="645.37" y2="448.35"/>
+    <polygon style="fill: #000000" points="652.87,448.35 642.87,453.35 645.37,448.35 642.87,443.35 "/>
+    <polygon style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="652.87,448.35 642.87,453.35 645.37,448.35 642.87,443.35 "/>
+  </g>
+  <g>
+    <line style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x1="674.055" y1="554.275" x2="496.058" y2="485.099"/>
+    <polygon style="fill: #000000" points="489.068,482.382 500.2,481.344 496.058,485.099 496.577,490.665 "/>
+    <polygon style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="489.068,482.382 500.2,481.344 496.058,485.099 496.577,490.665 "/>
+  </g>
+  <g>
+    <polygon style="fill: #ffffff" points="151,361.312 199.75,361.312 216,377.562 216,442.562 151,442.562 "/>
+    <polygon style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="151,361.312 199.75,361.312 216,377.562 216,442.562 151,442.562 "/>
+    <polyline style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="199.75,361.312 199.75,377.562 216,377.562 216,377.562 "/>
+  </g>
+  <g>
+    <polygon style="fill: #ffffff" points="568,234 616.975,234 633.3,250.325 633.3,315.625 568,315.625 "/>
+    <polygon style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="568,234 616.975,234 633.3,250.325 633.3,315.625 568,315.625 "/>
+    <polyline style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="616.975,234 616.975,250.325 633.3,250.325 633.3,250.325 "/>
+  </g>
+  <g>
+    <rect style="fill: #ffffff" x="573.575" y="260.612" width="54.15" height="34.7833"/>
+    <text font-size="13.5465" style="fill: #000000;text-anchor:middle;font-family:sans-serif;font-style:normal;font-weight:normal" x="600.65" y="274.812">
+      <tspan x="600.65" y="274.812">Progress</tspan>
+      <tspan x="600.65" y="291.746">File</tspan>
+    </text>
+  </g>
+  <g>
+    <line style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x1="329.796" y1="314.001" x2="225.335" y2="376.791"/>
+    <polygon style="fill: #000000" points="218.907,380.655 224.902,371.218 225.335,376.791 230.054,379.788 "/>
+    <polygon style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="218.907,380.655 224.902,371.218 225.335,376.791 230.054,379.788 "/>
+  </g>
+  <g>
+    <rect style="fill: #ffffff" x="154.15" y="387.737" width="58.7" height="34.7833"/>
+    <text font-size="13.5465" style="fill: #000000;text-anchor:middle;font-family:sans-serif;font-style:normal;font-weight:normal" x="183.5" y="401.937">
+      <tspan x="183.5" y="401.937">Discovery</tspan>
+      <tspan x="183.5" y="418.871">File</tspan>
+    </text>
+  </g>
+  <g>
+    <line style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x1="487.005" y1="272.58" x2="557.258" y2="273.96"/>
+    <polygon style="fill: #000000" points="564.757,274.107 554.66,278.91 557.258,273.96 554.857,268.912 "/>
+    <polygon style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="564.757,274.107 554.66,278.91 557.258,273.96 554.857,268.912 "/>
+  </g>
+</svg>
