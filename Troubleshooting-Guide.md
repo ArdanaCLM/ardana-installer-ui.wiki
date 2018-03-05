@@ -121,7 +121,7 @@ tar -C temp -xzf export.tgz
 cd temp
 mv definition custom
 echo "Custom model" > custom/README.html 
-sed -i 's/^( *name:).*/\1 custom/' custom/cloudConfig.yml
+sed -i 's/^\( *name: *\)/\1custom-/' custom/cloudConfig.yml
 
 cp -R config ~/openstack/my_cloud
 cp -R custom ~/openstack/examples/custom
