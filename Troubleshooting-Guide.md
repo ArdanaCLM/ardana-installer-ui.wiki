@@ -5,7 +5,7 @@ The `installer service` and `ardana-service` are configured by files that are sp
 are run.  The `installer service` normally will started with an config file argument of `/etc/ardana/ardana-installer-server/installer-server.conf`, while the `ardana service` normally uses `/etc/ardana/ardana-service.conf`.  The command lines for starting these programs can be verified by using displaying their systemctl service startup scripts:
 
 ```bash
-$ sudo systemctl show --property=ExecStart installer-server    # or ardana-service
+sudo systemctl show --property=ExecStart installer-server    # or ardana-service
   ExecStart={ path=/usr/bin/ardana-installer-server ; argv[]=/usr/bin/ardana-installer-server --config-file /etc/ardana/ardana-installer-server/installer-server.conf ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
 ```
 These services use OpenStack [oslo.config] to process these config files, so the files use that [format], which is basically the usual INI format, with section headers in brackes (e.g. `[DEFAULT]`) and `KEY=VALUE` pairs.  References to config variables in this guide will be in the format `SECTION.KEY`, e.g. `DEFAULT.log_file`.
@@ -40,10 +40,39 @@ This error typically indicates that the UI is unable to communicate with the ard
 systemctl status ardana-service installer-service
 ```
 
-## Starting, stopping, and restarting installUI services
-
 ## High level architecture
+
 [[/images/UI_Arch.png|Architecture]]
+
+Note that this diagram was created using [Dia], and the source for this diagram is contained within this wiki (you have to clone [this wiki] locally in order to be able to edit it)
+
+
+The components in this diagram are:
+* Installer User Interface
+
+  This user interface is written in JavaScript using the [ReactJS] library, and the code is executed in the user's browser.  The code, along with index.html, is served up by the Installer Server.
+  The source code is in https://github.com/ArdanaCLM/ardana-installer-ui.
+
+* Ardana Service
+
+  The primary purpose of this service is to provide a [REST] API for manipulating the input model and launching [Ansible] playbooks and the configuration processor.  As playbooks are being executed, the Ardana Service captures logs and events and streams them in real-time to the User Interface using [SocketIO].  Although its main client is the installer UI, the Ardana Service is not part of the installer; it is registered as a service in Keystone and is also used by the Operations Console.  This service will therefore remain running throughout the lifetime of the cloud even when the installer UI has been stopped or uninstalled.
+  This service is written in Python and runs under [Flask].  The source code is in [gerrit] and also mirrored to https://github.com/ArdanaCLM/ardana-service.
+
+* Installer Server
+  Beyond serving up the installer UI JavaScript, the purposes of this service is to service as a mediator between the UI and the Ardana
+  Service and to provide additional services to the installer, such as interfacing with HPE OneView and SUSE Manager for automatic
+  discovery.
+  This small service is written in Python and runs under [Flask].  The source code is in https://github.com/ArdanaCLM/ardana-installer-server.
+
+[this wiki]: https://github.com/ArdanaCLM/ardana-installer-ui.wiki.git
+[Dia]: https://wiki.gnome.org/Apps/Dia
+[ReactJS]: https://reactjs.org
+[Flask]: http://flask.pocoo.org
+[Ansible]: https://www.ansible.com
+[REST]: https://en.wikipedia.org/wiki/Representational_state_transfer
+[SocketIO]: https://socket.io
+[gerrit]: https://gerrit.suse.provo.cloud/gitweb?p=ardana%2Fardana-service.git;a=summary
+
 ### Files
 
 Several files are created and updated by the installer UI as it runs.  Here are some of the important ones.
@@ -66,9 +95,17 @@ Several files are created and updated by the installer UI as it runs.  Here are 
   `~ardana/openstack/my_cloud/definition`, and its location is controlled by the `paths.model_dir` configuration setting for that  
   ardana service.
 
+
 ## Resetting the install UI
 
 Normally there should be no need to reset the UI, but if there is a need, the easiest way is to append `?reset=true` to the installer UI URL.  This will trigger the installer service to clear out the progress file and the discovery file, but the input model remains untouched.  The result is that the user will be shown the first page in the installer, but any changes to the model or the openstack service config files will remain intact.
+
+As described above, the Installer Service and Ardana Service processes are managed via `systemd`.  In the unusual event that they need to be restarted, this can be done with
+
+```bash
+sudo systemctl restart installer-server    # or ardana-service
+```
+
 
 ## Manual workaround for importing a configuration from an existing cloud deployment
 
