@@ -43,7 +43,7 @@ systemctl status ardana-service installer-service
 ## Starting, stopping, and restarting installUI services
 
 ## High level architecture
-
+[[/images/UI_Arch.svg|Architecture]]
 ### Files
 
 Several files are created and updated by the installer UI as it runs.  Here are some of the important ones.
