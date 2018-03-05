@@ -51,17 +51,20 @@ The components in this diagram are:
 * Installer User Interface
 
   This user interface is written in JavaScript using the [ReactJS] library, and the code is executed in the user's browser.  The code, along with index.html, is served up by the Installer Server.
+
   The source code is in https://github.com/ArdanaCLM/ardana-installer-ui.
 
 * Ardana Service
 
   The primary purpose of this service is to provide a [REST] API for manipulating the input model and launching [Ansible] playbooks and the configuration processor.  As playbooks are being executed, the Ardana Service captures logs and events and streams them in real-time to the User Interface using [SocketIO].  Although its main client is the installer UI, the Ardana Service is not part of the installer; it is registered as a service in Keystone and is also used by the Operations Console.  This service will therefore remain running throughout the lifetime of the cloud even when the installer UI has been stopped or uninstalled.
+
   This service is written in Python and runs under [Flask].  The source code is in [gerrit] and also mirrored to https://github.com/ArdanaCLM/ardana-service.
 
 * Installer Server
   Beyond serving up the installer UI JavaScript, the purposes of this service is to service as a mediator between the UI and the Ardana
   Service and to provide additional services to the installer, such as interfacing with HPE OneView and SUSE Manager for automatic
   discovery.
+
   This small service is written in Python and runs under [Flask].  The source code is in https://github.com/ArdanaCLM/ardana-installer-server.
 
 [this wiki]: https://github.com/ArdanaCLM/ardana-installer-ui.wiki.git
@@ -78,22 +81,15 @@ The components in this diagram are:
 Several files are created and updated by the installer UI as it runs.  Here are some of the important ones.
 * progress file
 
-  This json-formatted file primarily tracks the progress of the user through the user interface, but it also stores a  
-  small number of other preferences and status values.  It normally resides in `/var/cache/ardana_installer/progress.json`, and its  
-  location is controlled by the `general.progress_file` configuration setting for the installer service.
+  This json-formatted file primarily tracks the progress of the user through the user interface, but it also stores a small number of other preferences and status values.  It normally resides in `/var/cache/ardana_installer/progress.json`, and its location is controlled by the `general.progress_file` configuration setting for the installer service.
 
 * discovery file
 
-  This json-formatted file primarily captures the servers that were obtained via auto discovery.  It normally resides in  
-  `/var/cache/ardana_installer/db.json`, and its location is controlled by the `general.db_file` configuration setting for the  
-  installer service.
+  This json-formatted file primarily captures the servers that were obtained via auto discovery.  It normally resides in `/var/cache/ardana_installer/db.json`, and its location is controlled by the `general.db_file` configuration setting for the installer service.
 
 * input model
 
-  The input model is a collection of mostly YAML files that controls what the deployed cloud will look like.  Most of the installer  
-  UI is devoted to manipulation of various values within the input model.  The customer's input model normally resides in  
-  `~ardana/openstack/my_cloud/definition`, and its location is controlled by the `paths.model_dir` configuration setting for that  
-  ardana service.
+  The input model is a collection of mostly YAML files that controls what the deployed cloud will look like.  Most of the installer  UI is devoted to manipulation of various values within the input model.  The customer's input model normally resides in `~ardana/openstack/my_cloud/definition`, and its location is controlled by the `paths.model_dir` configuration setting for that ardana service.
 
 
 ## Resetting the install UI
