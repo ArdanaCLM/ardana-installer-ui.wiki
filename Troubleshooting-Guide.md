@@ -123,6 +123,6 @@ mv definition custom
 echo "Custom model" > custom/README.html 
 sed -i 's/^\( *name: *\)/\1custom-/' custom/cloudConfig.yml
 
-cp -R config ~/openstack/my_cloud
-cp -R custom ~/openstack/examples/custom
+find config -type f -exec cp {} ~/openstack/my_cloud/{} \;
+cp -R custom/* ~/openstack/my_cloud/definition
 ```
