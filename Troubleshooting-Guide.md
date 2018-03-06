@@ -54,18 +54,33 @@ tail -f ~/.ansible/ansible.log
 If it looks the same as what is being displayed in the UI, you may need to wait longer.  If the ansible.log shows activity, but the Install UI does not, it means your model's network configuration in your model has been applied which has disconnected your browser from the lifecycle manager.  If you were using an ssh tunnel to connect to your UI, it is also possible you have not modified the model's firewall_rules.yml to allow ssh connections thru the firewall (i.e. the ssh section is still commented out and/or improperly configured).  In both cases, it is best to monitor the ansible.log from the command above and monitor the installation from there.  The best way to avoid such networking issues in the future, is to run the browser on the lifecycle manager.
 
 
-### Missing DC8 repo
+### Missing CLOUD 8 repo
 
-If the Devel:Cloud:8 repo is missing from all notes, the following steps are required on all nodes (controller, computes, etc..):
+If the Cloud 8 repo is unavailable, you may see the following error during cloud deployment:
+```
+TASK: [package-consumer | install | Install ardana-packager] ******************
+ok: [mycloud-cp1-c1-m1]
+failed: [mycloud-cp1-comp0001] => {"failed": true}
+msg: Package 'python-ardana-packager' not found.
+
+failed: [mycloud-cp1-comp0002] => {"failed": true}
+msg: Package 'python-ardana-packager' not found.
+```
+
+You'll need to make the Cloud 8 repo available to the problematic nodes by doing the following:
 
 ```
-scp /home/stack/HPE-HELION-OPENSTACK-CLOUD-8-x86_64-Build0032-Media1.iso 192.168.x.x:~
-scp /etc/zypp/repos.d/DC8S.repo 192.168.x.x:/tmp
-# ssh to each node and then:
-sudo cp /tmp/DC8S.repo /etc/zypp/repos.d/
-sudo vi /etc/zypp/repos.d/DC8S.repo (change to correct path to cloud8 iso which is - /var/lib/ardana )
-sudo zypper -n --gpg-auto-import-keys re
+echo -e "[C8]\nenabled=1\nautorefresh=0\nbaseurl=iso:///?iso=<ABSOLUTE PATH TO CLOUD 8 ISO>\ntype=yast2\ngpgcheck=0" > C8.repo
+scp <CLOUD 8 ISO> <your problematic node>:~  
+scp C8.repo <your problematic node>:~
+
+# ssh to each problematic node and do the following:
+sudo cp ~/C8.repo /etc/zypp/repos.d/
+sudo vi /etc/zypp/repos.d/C8.repo (change <ABSOLUTE PATH TO CLOUD 8 ISO> appropriately)
+sudo zypper -n --gpg-auto-import-keys ref
 ```
+
+In the Install UI, go back to page 7: Review Configuration Files, and click Validate.  When validation is complete, click "Deploy" to continue with installation.
 
 ## High level architecture
 
