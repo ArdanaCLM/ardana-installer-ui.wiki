@@ -27,6 +27,8 @@ Normally the ardana service is configured to write its logs into `/var/log/ardan
 As a fallback, any output that is not logged into the logfile will be written to stdout or stderr, which is viewable with `journalctl` as root, e.g. `journalctl -b 0 -u ardana-server` as root.  This would include things like exception stack traces, which do not use the logging mechanism.
 
 ## Common error messages and resolutions
+
+### Get Templates Failure
 ```Get Templates Failure
 Failed to get templates. Won't be able to show details of each model.
 
@@ -36,6 +38,8 @@ This error typically indicates that the UI is unable to communicate with the ard
 ```
 systemctl status ardana-service installer-service
 ```
+
+### UI hangs during network restart
 
 Install UI hangs on the following line:
 ```
@@ -49,6 +53,19 @@ tail -f ~/.ansible/ansible.log
 
 If it looks the same as what is being displayed in the UI, you may need to wait longer.  If the ansible.log shows activity, but the Install UI does not, it means your model's network configuration in your model has been applied which has disconnected your browser from the lifecycle manager.  If you were using an ssh tunnel to connect to your UI, it is also possible you have not modified the model's firewall_rules.yml to allow ssh connections thru the firewall (i.e. the ssh section is still commented out and/or improperly configured).  In both cases, it is best to monitor the ansible.log from the command above and monitor the installation from there.  The best way to avoid such networking issues in the future, is to run the browser on the lifecycle manager.
 
+
+### Missing DC8 repo
+
+If the Devel:Cloud:8 repo is missing from all notes, the following steps are required on all nodes (controller, computes, etc..):
+
+```
+scp /home/stack/HPE-HELION-OPENSTACK-CLOUD-8-x86_64-Build0032-Media1.iso 192.168.x.x:~
+scp /etc/zypp/repos.d/DC8S.repo 192.168.x.x:/tmp
+# ssh to each node and then:
+sudo cp /tmp/DC8S.repo /etc/zypp/repos.d/
+sudo vi /etc/zypp/repos.d/DC8S.repo (change to correct path to cloud8 iso which is - /var/lib/ardana )
+sudo zypper -n --gpg-auto-import-keys re
+```
 
 ## High level architecture
 
