@@ -37,6 +37,19 @@ This error typically indicates that the UI is unable to communicate with the ard
 systemctl status ardana-service installer-service
 ```
 
+Install UI hangs on the following line:
+```
+TASK: [network_interface | configure | Restart networking]
+```
+This operation can take approximately 5 minutes to finish.  If it has not come back after 5 minutes, run the following command as the ardana user on the lifecycle manager:
+
+```
+tail -f ~/.ansible/ansible.log
+```
+
+If it looks the same as what is being displayed in the UI, you may need to wait longer.  If the ansible.log shows activity, but the Install UI does not, it means your model's network configuration in your model has been applied which has disconnected your browser from the lifecycle manager.  If you were using an ssh tunnel to connect to your UI, it is also possible you have not modified the model's firewall_rules.yml to allow ssh connections thru the firewall (i.e. the ssh section is still commented out and/or improperly configured).  In both cases, it is best to monitor the ansible.log from the command above and monitor the installation from there.  The best way to avoid such networking issues in the future, is to run the browser on the lifecycle manager.
+
+
 ## High level architecture
 
 All of the following components run on the deployer node:
