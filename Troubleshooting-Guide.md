@@ -92,6 +92,26 @@ Several files are created and updated by the installer UI as it runs.  Here are 
 
   The input model is a collection of mostly YAML files that controls what the deployed cloud will look like.  Most of the installer  UI is devoted to manipulation of various values within the input model.  The customer's input model normally resides in `~ardana/openstack/my_cloud/definition`, and its location is controlled by the `paths.model_dir` configuration setting for that ardana service.
 
+* play files
+
+  A "play" is a of a playbook, and the id of the play is basically the timestamp of when it was launched.  A play generates three
+  files in (TODO: which dir?), each of which has the play id as its basename and a different filename extension.
+
+  * Log file (`.log`)
+
+    This contains the console output that is generated while the playbook is executed.  This information is also streamed back to the installer UI (via the installer server) in real-time.
+
+  * Event file (`.event`)
+
+    As ansible playbooks are running, a [custom ansible plugin] was created which watches for certain important events (the start and finish of several important playbooks) and makes REST calls into the ardana service.  These evens are streamed back to the installer UI (via the installer server) in real-time, which enables the installer UI to track the progress of important steps in the install progress.  
+    
+    These information that is captured in the `.event` and `.log` files can be replayed to any newly created browser window.  This is the mechanism that allows the customer to close the browser and re-open it (or say open a second browser window to the installer) and be able to show all of the log messages and events that may have occurred before the window was created.
+
+  * Status file (`.json`)
+
+    This short file contains metadata about the play, including things like the playbook command being run, its process id, exit status, and so on.
+     
+[custom ansible plugin]: https://github.com/ArdanaCLM/ardana-ansible/blob/master/callback_plugins/report_playbook_status.py
 
 ## Resetting the install UI
 
@@ -102,8 +122,6 @@ As described above, the Installer Service and Ardana Service processes are manag
 ```bash
 sudo systemctl restart installer-server    # or ardana-service
 ```
-
-
 ## Manual workaround for importing a configuration from an existing cloud deployment
 
 **IMPORTANT**
