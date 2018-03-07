@@ -7,7 +7,7 @@ The installer service and ardana-service are configured by files that are specif
 sudo systemctl show --property=ExecStart installer-server    # or ardana-service
   ExecStart={ path=/usr/bin/ardana-installer-server ; argv[]=/usr/bin/ardana-installer-server --config-file /etc/ardana/ardana-installer-server/installer-server.conf ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
 ```
-These services use OpenStack [oslo.config] to process these config files, so the files use that [format], which is basically the usual INI format, with section headers in brackes (e.g. `[DEFAULT]`) and `KEY=VALUE` pairs.  References to config variables in this guide will be in the format `SECTION.KEY`, e.g. `DEFAULT.log_file`.
+These services use OpenStack [oslo.config] to process these config files, so the files use that [format], which is basically the usual INI format, with section headers in brackets (e.g. `[DEFAULT]`) and `KEY=VALUE` pairs.  References to config variables in this guide will be in the format `SECTION.KEY`, e.g. `DEFAULT.log_file`.
 
 [oslo.config]: https://docs.openstack.org/oslo.config
 [format]: https://docs.openstack.org/oslo.config/latest/configuration/format.html
