@@ -28,7 +28,7 @@ As a fallback, any output that is not logged into the logfile will be written to
 
 ## High level architecture
 
-All of the following components run on the deployer node:
+All of the following components run on the lifecycle-manager node:
 
 [[/images/UI_Arch.png|Architecture]]
 
@@ -133,7 +133,7 @@ Failed to get templates. Won't be able to show details of each model.
 
 Error: INTERNAL SERVER ERROR
 ```
-This error typically indicates that the UI is unable to communicate with the ardana service on the deployer via the installer service. Check that the ardana service and the installer-service are both running:
+This error typically indicates that the UI is unable to communicate with the ardana service on the lifecycle-manager via the installer service. Check that the ardana service and the installer-service are both running:
 ```
 systemctl status ardana-service installer-service
 ```
@@ -197,16 +197,16 @@ In the Install UI, go back to Page 7: Review Configuration Files, click on the D
 
 ### `ConnectionError` to the ardana service
 
-If you receive errors on the compute hosts page of the Operations Console about not able to connect to services, and the operations console log file (`/var/log/ops-console/error.log` on one of the control nodes) constains an stack trace like this when executing the `model/is_encrypted` API in the ardana service:
+If you receive errors on the compute hosts page of the Operations Console regarding not being able to connect to services, and the operations console log file (`/var/log/ops-console/error.log` on one of the control nodes) contains the following stack trace when executing the `model/is_encrypted` API in the ardana service:
 
 ```
-2018-03-08 15:40:28,788 INFO  [bll.api.controllers.app_contro][Dummy-17           ] [ba3ab932] Received TARGET:ardana ACTION:GET DATA:{path:model/is_encrypted} TXN:ba3ab932-f5f9-425b-ae8a-3c4d9fb61da4
+2018-03-08 15:40:28,788 INFO  [bll.api.controllers.app_contro][Dummy-16           ] [ba3ab932] Received TARGET:ardana ACTION:GET DATA:{path:model/is_encrypted} TXN:ba3ab932-f5f9-425b-ae8a-3c4d9fb61da4
 2018-03-08 15:40:28,828 ERROR [bll.plugins.service           ][Dummy-17           ] [ba3ab932] spawn_service failed
 Traceback (most recent call last):
 ... (traceback details omitted for brevity)
 ConnectionError: ('Connection aborted.', BadStatusLine("''",))
 ```
-This is likely caused by the ardana service not being in secure (post-install) mode.  The only way we have seen this happen is that the `site.yml` playbook was run via the CLI and it failed, but its failure was considered benign by the operator and not re-run.  And because it was not run to completion, the playbook to restart the ardana service was never run.  This can be verified by checking via `sudo netstat -pln | grep 9085` that the service is still listening only on `127.0.0.1`.  In this case, the ardana service should be restarted by running the playbook from the deployer:
+This is likely caused by the ardana service not being in secure (post-install) mode.  The only way we have seen this happen is the `site.yml` playbook was run and it failed, but its failure was considered benign by the operator and not re-run.  Because it did not run to completion, the playbook to restart the ardana service was never run.  This can be verified by running `netstat -ln | grep 9085` on the lifecycle-manager and seeing the service is still listening only on `127.0.0.1`.  If this is the case, the ardana service should be restarted by running the following playbook from the lifecycle-manager:
 ``` bash
 cd ~/scratch/ansible/next/ardana/ansible
 ansible-playbook -i hosts/verbs _ardana-service-delayed-reset.yml
@@ -246,3 +246,4 @@ sed -i 's/^\( *name: *\)/\1custom-/' custom/cloudConfig.yml
 find config -type f -exec cp {} ~/openstack/my_cloud/{} \;
 cp -R custom/* ~/openstack/my_cloud/definition
 ```
+
