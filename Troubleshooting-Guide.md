@@ -4,8 +4,8 @@ This page will serve as a starting point for a troubleshooting guide for the Clo
 The installer service and ardana-service are configured by files that are specified on the command line to these services as they are run.  The installer service normally will started with an config file argument of `/etc/ardana/ardana-installer-server/installer-server.conf`, while the `ardana service` normally uses `/etc/ardana/ardana-service.conf`.  The command lines for starting these programs can be verified by using displaying their systemctl service startup scripts:
 
 ```bash
-sudo systemctl show --property=ExecStart installer-server    # or ardana-service
-  ExecStart={ path=/usr/bin/ardana-installer-server ; argv[]=/usr/bin/ardana-installer-server --config-file /etc/ardana/ardana-installer-server/installer-server.conf ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+$ sudo systemctl show --property=ExecStart installer-server    # or ardana-service
+ExecStart={ path=/usr/bin/ardana-installer-server ; argv[]=/usr/bin/ardana-installer-server --config-file /etc/ardana/ardana-installer-server/installer-server.conf ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
 ```
 These services use OpenStack [oslo.config] to process these config files, so the files use that [format], which is basically the usual INI format, with section headers in brackets (e.g. `[DEFAULT]`) and `KEY=VALUE` pairs.  References to config variables in this guide will be in the format `SECTION.KEY`, e.g. `DEFAULT.log_file`.
 
@@ -25,76 +25,6 @@ As a fallback, any output that is not logged into the logfile will be written to
 Normally the ardana service is configured to write its logs into `/var/log/ardana-service/ardana-service.log`.  This location is controlled by the `DEFAULT.log_file` config setting.
 
 As a fallback, any output that is not logged into the logfile will be written to stdout or stderr, which is viewable with `journalctl` as root, e.g. `journalctl -b 0 -u ardana-server` as root.  This would include things like exception stack traces, which do not use the logging mechanism.
-
-## Common error messages and resolutions
-
-### Get Templates Failure
-```Get Templates Failure
-Failed to get templates. Won't be able to show details of each model.
-
-Error: INTERNAL SERVER ERROR
-```
-This error typically indicates that the UI is unable to communicate with the ardana service on the deployer via the installer service. Check that the ardana service and the installer-service are both running:
-```
-systemctl status ardana-service installer-service
-```
-
-### UI hangs during network restart
-
-Install UI hangs on the following line:
-```
-TASK: [network_interface | configure | Restart networking]
-```
-This operation can take approximately 5 minutes to finish.  If it has not come back after 5 minutes, run the following command as the ardana user on the lifecycle manager:
-
-```
-tail -f ~/.ansible/ansible.log
-```
-
-If it looks the same as what is being displayed in the UI, you may need to wait longer.  If the ansible.log shows activity, but the Install UI does not, it means your model's network configuration in your model has been applied which has disconnected your browser from the lifecycle manager.  If you were using an ssh tunnel to connect to your UI, it is also possible you have not modified the model's firewall_rules.yml to allow ssh connections thru the firewall (i.e. the ssh section is still commented out and/or improperly configured).  In both cases, it is best to monitor the ansible.log from the command above and monitor the installation from there.  The best way to avoid such networking issues in the future, is to run the browser on the lifecycle manager.
-
-
-### Missing CLOUD 8 repo
-
-If the Cloud 8 repo is unavailable, you may see the following error during cloud deployment:
-```
-TASK: [package-consumer | install | Install ardana-packager] ******************
-ok: [mycloud-cp1-c1-m1]
-failed: [mycloud-cp1-comp0001] => {"failed": true}
-msg: Package 'python-ardana-packager' not found.
-
-failed: [mycloud-cp1-comp0002] => {"failed": true}
-msg: Package 'python-ardana-packager' not found.
-```
-
-You'll need to make the Cloud 8 repo available to the problematic nodes by doing the following:
-
-```
-echo -e "[C8]\nenabled=1\nautorefresh=0\nbaseurl=iso:///?iso=<ABSOLUTE PATH TO CLOUD 8 ISO>\ntype=yast2\ngpgcheck=0" > C8.repo
-scp <CLOUD 8 ISO> <your problematic node>:~  
-scp C8.repo <your problematic node>:~
-
-# ssh to each problematic node and do the following:
-sudo cp ~/C8.repo /etc/zypp/repos.d/
-sudo vi /etc/zypp/repos.d/C8.repo (change <ABSOLUTE PATH TO CLOUD 8 ISO> appropriately)
-sudo zypper -n --gpg-auto-import-keys ref
-```
-
-In the Install UI, go back to Page 7: Review Configuration Files, and click Validate.  When validation is complete, click "Deploy" to continue with installation.
-
-### osconfig - diskconfig error
-
-If you encounter an error like this on your hosts:
-```
-TASK: [osconfig | diskconfig | check result of osconfig check] ****************
-failed: [mycloud-cp2-comp0001] => {"failed": true}
-msg: found /etc/openstack/osconfig-ran on node, this means that Ardana
-     OpenStack software has been previously installed on this system
-     mycloud-cp1-comp0001, if you want to continue to wipe this node
-     please remove /etc/openstack/osconfig-ran from the node(s) in question.
-```
-In the Install UI, go back to Page 7: Review Configuration Files, click on the Deployment tab and make sure "Wipe Data Disks" is deselected.  Then click back to the Model tab, click Validate and then click Deploy.
-
 
 ## High level architecture
 
@@ -173,6 +103,114 @@ Several files are created and updated by the installer UI as it runs.  Here are 
     This short file contains metadata about the play, including things like the playbook command being run, its process id, exit status, and so on.
      
 [custom ansible plugin]: https://github.com/ArdanaCLM/ardana-ansible/blob/master/callback_plugins/report_playbook_status.py
+
+## Stages
+
+### Initial
+The installer service and ardana service are started via the `deployer-init.yml` ansible playbook.  The installer service will be listening on port `3000`.  The ardana service will be listening on port `9085` in an insecure mode, which means that there is no authentication performed, and its REST API calls could be executed by any process with access.  The ardana service therefore listens only on the `127.0.0.1` loopback interface:
+
+```bash
+$ sudo netstat -pln | grep 9085
+tcp        0      0 127.0.0.1:9085          0.0.0.0:*               LISTEN      16547/python
+```
+
+### Post-Install
+
+During the installation, the primary (and last) playbook that is launched is `site.yml`, which deploys the entire cloud.  Included in this is deploying keystone and rewriting the ardana service configuration file to put it into secure mode, meaning that requests will be require a valid keystone token in order to proceed.  But this configuration file does not take effect until the the very of `site.yml` when the ardana service is restarted via a call to the `_ardana-service-delayed-reset.yml` playbook.  60 seconds after this playbook is executed, the ardana service will be listening to requests on a real interface, and all requests will come via `haproxy` (which also provides the https endpoint that is registered in keystone)
+
+```bash
+$ sudo netstat -pln | grep 9085
+tcp        0      0 192.168.24.18:9085      0.0.0.0:*               LISTEN      471/python
+tcp        0      0 192.168.24.2:9085       0.0.0.0:*               LISTEN      41615/haproxy
+tcp        0      0 10.84.43.68:9085        0.0.0.0:*               LISTEN      41615/haproxy
+```
+
+## Common error messages and resolutions
+
+### Get Templates Failure
+```Get Templates Failure
+Failed to get templates. Won't be able to show details of each model.
+
+Error: INTERNAL SERVER ERROR
+```
+This error typically indicates that the UI is unable to communicate with the ardana service on the deployer via the installer service. Check that the ardana service and the installer-service are both running:
+```
+systemctl status ardana-service installer-service
+```
+
+### UI hangs during network restart
+
+Install UI hangs on the following line:
+```
+TASK: [network_interface | configure | Restart networking]
+```
+This operation can take approximately 5 minutes to finish.  If it has not come back after 5 minutes, run the following command as the ardana user on the lifecycle manager:
+
+```
+tailf ~/.ansible/ansible.log
+```
+
+If it looks the same as what is being displayed in the UI, you may need to wait longer.  If the ansible.log shows activity, but the Install UI does not, it means your model's network configuration in your model has been applied which has disconnected your browser from the lifecycle manager.  If you were using an ssh tunnel to connect to your UI, it is also possible you have not modified the model's firewall_rules.yml to allow ssh connections thru the firewall (i.e. the ssh section is still commented out and/or improperly configured).  In both cases, it is best to monitor the ansible.log from the command above and monitor the installation from there.  The best way to avoid such networking issues in the future, is to run the browser on the lifecycle manager.
+
+
+### Missing CLOUD 8 repo
+
+If the Cloud 8 repo is unavailable, you may see the following error during cloud deployment:
+```
+TASK: [package-consumer | install | Install ardana-packager] ******************
+ok: [mycloud-cp1-c1-m1]
+failed: [mycloud-cp1-comp0001] => {"failed": true}
+msg: Package 'python-ardana-packager' not found.
+
+failed: [mycloud-cp1-comp0002] => {"failed": true}
+msg: Package 'python-ardana-packager' not found.
+```
+
+You'll need to make the Cloud 8 repo available to the problematic nodes by doing the following:
+
+```
+echo -e "[C8]\nenabled=1\nautorefresh=0\nbaseurl=iso:///?iso=<ABSOLUTE PATH TO CLOUD 8 ISO>\ntype=yast2\ngpgcheck=0" > C8.repo
+scp <CLOUD 8 ISO> <your problematic node>:~  
+scp C8.repo <your problematic node>:~
+
+# ssh to each problematic node and do the following:
+sudo cp ~/C8.repo /etc/zypp/repos.d/
+sudo vi /etc/zypp/repos.d/C8.repo (change <ABSOLUTE PATH TO CLOUD 8 ISO> appropriately)
+sudo zypper -n --gpg-auto-import-keys ref
+```
+
+In the Install UI, go back to Page 7: Review Configuration Files, and click Validate.  When validation is complete, click "Deploy" to continue with installation.
+
+### osconfig - diskconfig error
+
+If you encounter an error like this on your hosts:
+```
+TASK: [osconfig | diskconfig | check result of osconfig check] ****************
+failed: [mycloud-cp2-comp0001] => {"failed": true}
+msg: found /etc/openstack/osconfig-ran on node, this means that Ardana
+     OpenStack software has been previously installed on this system
+     mycloud-cp1-comp0001, if you want to continue to wipe this node
+     please remove /etc/openstack/osconfig-ran from the node(s) in question.
+```
+In the Install UI, go back to Page 7: Review Configuration Files, click on the Deployment tab and make sure "Wipe Data Disks" is deselected.  Then click back to the Model tab, click Validate and then click Deploy.
+
+
+### `ConnectionError` to the ardana service
+
+If you receive errors on the compute hosts page of the Operations Console about not able to connect to services, and the operations console log file (`/var/log/ops-console/error.log` on one of the control nodes) constains an stack trace like this when executing the `model/is_encrypted` API in the ardana service:
+
+```
+2018-03-08 15:40:28,788 INFO  [bll.api.controllers.app_contro][Dummy-17           ] [ba3ab932] Received TARGET:ardana ACTION:GET DATA:{path:model/is_encrypted} TXN:ba3ab932-f5f9-425b-ae8a-3c4d9fb61da4
+2018-03-08 15:40:28,828 ERROR [bll.plugins.service           ][Dummy-17           ] [ba3ab932] spawn_service failed
+Traceback (most recent call last):
+... (traceback details omitted for brevity)
+ConnectionError: ('Connection aborted.', BadStatusLine("''",))
+```
+This is likely caused by the ardana service not being in secure (post-install) mode.  The only way we have seen this happen is that the `site.yml` playbook was run via the CLI and it failed, but its failure was considered benign by the operator and not re-run.  And because it was not run to completion, the playbook to restart the ardana service was never run.  This can be verified by checking via `sudo netstat -pln | grep 9085` that the service is still listening only on `127.0.0.1`.  In this case, the ardana service should be restarted by running the playbook from the deployer:
+``` bash
+cd ~/scratch/ansible/next/ardana/ansible
+ansible-playbook -i hosts/verbs _ardana-service-delayed-reset.yml
+```
 
 ## Resetting the install UI
 
