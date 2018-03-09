@@ -187,10 +187,7 @@ If you encounter an error like this on your hosts:
 ```
 TASK: [osconfig | diskconfig | check result of osconfig check] ****************
 failed: [mycloud-cp2-comp0001] => {"failed": true}
-msg: found /etc/openstack/osconfig-ran on node, this means that Ardana
-     OpenStack software has been previously installed on this system
-     mycloud-cp1-comp0001, if you want to continue to wipe this node
-     please remove /etc/openstack/osconfig-ran from the node(s) in question.
+msg: found /etc/openstack/osconfig-ran on node, this means that Ardana OpenStack software has been previously installed on this system mycloud-cp1-comp0001, if you want to continue to wipe this node please remove /etc/openstack/osconfig-ran from the node(s) in question.
 ```
 In the Install UI, go back to Page 7: Review Configuration Files, click on the Deployment tab and make sure "Wipe Data Disks" is deselected.  Then click back to the Model tab, click Validate and then click Deploy.
 
