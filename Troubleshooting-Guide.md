@@ -147,11 +147,14 @@ TASK: [network_interface | configure | Restart networking]
 This operation can take approximately 5 minutes to finish.  If it has not come back after 5 minutes, run the following command as the ardana user on the lifecycle manager:
 
 ```
-tailf ~/.ansible/ansible.log
+tail -f ~/.ansible/ansible.log
 ```
 
 If it looks the same as what is being displayed in the UI, you may need to wait longer.  If the ansible.log shows activity, but the Install UI does not, it means your model's network configuration in your model has been applied which has disconnected your browser from the lifecycle manager.  If you were using an ssh tunnel to connect to your UI, it is also possible you have not modified the model's firewall_rules.yml to allow ssh connections thru the firewall (i.e. the ssh section is still commented out and/or improperly configured).  In both cases, it is best to monitor the ansible.log from the command above and monitor the installation from there.  The best way to avoid such networking issues in the future, is to run the browser on the lifecycle manager.
 
+### Error during OS provisioning or deployment
+
+If OS provisioning or deployment fails, click on the "Show logs" to see the error.  The bottom of the log may not always show the real problem, so you'll need to search upward from the bottom of the log for the word "failed:" to see the cause of failure.  If you see "failure:" along with "ignoring", you may need to search further up the log for the real failure.
 
 ### Missing CLOUD 8 repo
 
@@ -243,4 +246,3 @@ sed -i 's/^\( *name: *\)/\1custom-/' custom/cloudConfig.yml
 find config -type f -exec cp {} ~/openstack/my_cloud/{} \;
 cp -R custom/* ~/openstack/my_cloud/definition
 ```
-
