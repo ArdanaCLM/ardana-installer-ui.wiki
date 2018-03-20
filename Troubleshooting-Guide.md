@@ -19,12 +19,12 @@ The installer-ui is written in JavaScript and is executed in the browser, so any
 ### Installer service
 Normally the installer-ui-service is configured to write its logs into `/var/log/ardana_installer/installer-server.log`.  This location is controlled by the `DEFAULT.log_file` config setting.
 
-As a fallback, any output that is not logged into the logfile will be written to stdout or stderr, which is viewable with `journalctl` as root, e.g. `journalctl -b 0 -u installer-server` as root.  This would include things like exception stack traces, which do not use the logging mechanism.
+As a fallback, any output that is not logged into the logfile will be written to stdout or stderr, which is viewable with `journalctl` as root, e.g. `journalctl -b 0 -u installer-server` as root.  There should typically be very little that would percolate down to this journal.
 
 ### Ardana service
-Normally the ardana service is configured to write its logs into `/var/log/ardana-service/ardana-service.log`.  This location is controlled by the `DEFAULT.log_file` config setting.
+Normally the ardana service is configured to write its logs into `/var/log/ardana-service/ardana-service.log`.  This location is controlled by the `DEFAULT.log_file` config setting. 
 
-As a fallback, any output that is not logged into the logfile will be written to stdout or stderr, which is viewable with `journalctl` as root, e.g. `journalctl -b 0 -u ardana-server` as root.  This would include things like exception stack traces, which do not use the logging mechanism.
+As a fallback, any output that is not logged into the logfile will be written to stdout or stderr, which is viewable with `journalctl` as root, e.g. `journalctl -b 0 -u ardana-server` as root.  There should typically be very little that would percolate down to this journal.
 
 ## High level architecture
 
