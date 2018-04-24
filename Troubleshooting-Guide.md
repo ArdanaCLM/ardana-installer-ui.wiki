@@ -137,6 +137,16 @@ This error typically indicates that the UI is unable to communicate with the ard
 ```
 systemctl status ardana-service installer-service
 ```
+If the ardana-service is running and the error is still occurring, try running a curl command from the deployer
+```
+curl http://localhost:9085/api/v2/templates
+```
+If the result is a wall of text, then the ardana-service is running and responding normally. If the result is a connection refused error, check if it is running on an IP only and not on localhost with "sudo netstat -plnt | grep 9085" , if there isnt a result, recheck the systemctl status above, otherwise take the IP address and run the following two commands:
+```
+curl http://<IP_FROM_NETSTAT>:9085/api/v2/templates
+curl http://<IP_FROM_NETSTAT>:9085/api/v2/heartbeat
+```
+If the first command comes back blank, but the second succeeds, then the ardana-service is running in keystone authentication mode and thinks that the cloud has already deployed successfully
 
 ### UI hangs during network restart
 
