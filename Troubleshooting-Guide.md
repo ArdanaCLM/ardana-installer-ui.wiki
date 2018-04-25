@@ -148,6 +148,11 @@ curl http://<IP_FROM_NETSTAT>:9085/api/v2/heartbeat
 ```
 If the first command comes back blank, but the second succeeds, then the ardana-service is running in keystone authentication mode and thinks that the cloud has already deployed successfully
 
+If the ardana-service status is inactive, start it up with
+```
+sudo systemctl restart ardana-service
+```
+
 ### UI hangs during network restart
 
 Install UI hangs on the following line:
